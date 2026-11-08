@@ -17,6 +17,11 @@
     ~/.config/ohmyposh/zen.toml:
       path: bash/.config/ohmyposh/zen.toml 
 
+    # Ghostty
+    ~/.config/ghostty:
+      path: ghostty/.config/ghostty
+      resursive: true
+
     # Gnome
     ~/.config/gnome:
       path: gnome/.config/gnome
