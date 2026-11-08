@@ -94,6 +94,7 @@ Plug 'nvim-tree/nvim-web-devicons'
 Plug 'nvim-lua/plenary.nvim'
 Plug('nvim-telescope/telescope.nvim', { ['branch'] = 'master' })
 Plug('nvim-telescope/telescope-fzf-native.nvim', { ['do'] = 'make' })
+Plug 'nvim-telescope/telescope-project.nvim'
 
 -- File explorer
 -- Plug 'preservim/nerdtree'

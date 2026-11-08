@@ -338,22 +338,6 @@ vim.lsp.enable('ltex')
 
 
 
-
--- --- Explorer ---
-
-if Is_wsl then
-  vim.keymap.set("n", "<leader>se", "<cmd>silent !explorer.exe $(wslpath -w %:p:h)<CR>",
-    { desc = "Open current file in explorer" })
-else
-  vim.keymap.set("n", "<leader>se", "<cmd>silent !xdg-open %:p:h<CR>",
-    { desc = "Open current file in explorer" })
-end
-
-
--- remove non-line numbers and fill char ~, -
-vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = "bg" })
-
-
 --- Go
 
 vim.lsp.config['gopls'] = {

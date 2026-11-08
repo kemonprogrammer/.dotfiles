@@ -9,6 +9,3 @@ require("project_nvim").setup({
   silent_chdir = false, -- Set to true if you don't want a message when the dir changes
 })
 
-vim.keymap.set('n', '<leader>fp', function()
-  require('telescope').extensions.projects.projects()
-end, { desc = "Find Projects" })

@@ -51,6 +51,44 @@ vim.keymap.set('n', '<leader>pu', '<cmd>PlugUpdate<CR>', { desc = 'Plug Update' 
 vim.keymap.set('n', '<leader>so', Reload_config, { desc = 'Source init.lua' })
 
 
+if Is_wsl then
+  vim.keymap.set("n", "<leader>se", "<cmd>silent !explorer.exe $(wslpath -w %:p:h)<CR>",
+    { desc = "Open current file in explorer" })
+
+else
+  vim.keymap.set("n", "<leader>se", "<cmd>silent !xdg-open %:p:h<CR>",
+    { desc = "Open current file in explorer" })
+
+  vim.keymap.set("v", "<leader>se", function()
+    -- Get the active visual start ("v") and current cursor position (".")
+    local v_pos = vim.fn.getpos("v")
+    local cur_pos = vim.fn.getpos(".")
+
+    local lnum = v_pos[2]
+    -- Ensure the selection stays on a single line
+    if lnum ~= cur_pos[2] then return end
+
+    -- Determine start and end columns (handling left-to-right or right-to-left selections)
+    local start_col = math.min(v_pos[3], cur_pos[3])
+    local end_col = math.max(v_pos[3], cur_pos[3])
+
+    local line = vim.fn.getline(lnum)
+    if not line then return end
+
+    -- Extract the text using 1-indexed column positions
+    local target = vim.trim(string.sub(line, start_col, end_col))
+
+    if target ~= "" then
+      vim.system({ "xdg-open", target }, { detach = true })
+    end
+  end, { desc = "Open selected file in explorer" })
+end
+
+
+-- remove non-line numbers and fill char ~, -
+vim.api.nvim_set_hl(0, "EndOfBuffer", { fg = "bg" })
+
+
 local maximize_session = nil
 local maximize_hidden_save = nil
 

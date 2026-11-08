@@ -1,5 +1,6 @@
 -- --- Telescope ---
 
+local telescope = require('telescope')
 local builtin = require('telescope.builtin')
 
 vim.keymap.set('n', '<C-p>', function()
@@ -36,7 +37,7 @@ end, {})
 
 local actions = require("telescope.actions")
 
-require('telescope').setup({
+telescope.setup({
   defaults = {
     file_ignore_patterns = {
       "node_modules",
@@ -57,6 +58,12 @@ require('telescope').setup({
       },
     },
   },
+  extensions = {
+    project = {
+      hidden_files = true,
+      sync_with_nvim_tree = true,
+    },
+  },
 })
 
 -- disable lsp and search highlight in Telescope prompt
@@ -74,3 +81,10 @@ vim.api.nvim_create_autocmd("User", {
     vim.opt_local.wrap = true
   end,
 })
+
+
+vim.keymap.set('n', '<leader>fp', function()
+  require('telescope').extensions.projects.projects()
+end, { desc = "Find Projects" })
+
+

@@ -1,12 +1,16 @@
 -- # Comments
 -- Also use CTRL + / in insert mode to toggle comments
 
+require('Comment').setup()
+local comment =  require('Comment.api')
+
+
 local function toggle_comment()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
   local line_before = vim.api.nvim_get_current_line()
 
   -- Toggle the comment on the current line
-  require('Comment.api').toggle.linewise.current()
+  comment.toggle.linewise.current()
 
   local line_after = vim.api.nvim_get_current_line()
 
