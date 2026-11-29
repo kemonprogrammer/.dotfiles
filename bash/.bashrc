@@ -269,87 +269,6 @@ alias gs=""
 
 export PATH="$PATH:/usr/local/go/bin"
 
-# Helper function to list passwords
-_fzf_pass_list() {
-    # Using 'command' ensures we call the real find/sed/fzf, not an alias or function
-    command find "$HOME/.password-store/" -name "*.gpg" | \
-    command sed "s|.*.password-store/||;s|.gpg$||" | \
-    command fzf --height 40% --reverse --border
-}
-
-# Remove a password entry
-passrm() {
-    local target
-    target=$(_fzf_pass_list)
-    
-    # Check if target is empty (User pressed Esc or Ctrl+C in fzf)
-    if [[ -n "$target" ]]; then
-        # 'command pass' bypasses any aliases or functions named 'pass'
-        command pass rm "$target"
-    else
-        echo "No password selected."
-    fi
-}
-
-# Copy a password to clipboard
-passc() {
-    local target
-    target=$(_fzf_pass_list)
-    
-    if [[ -n "$target" ]]; then
-        command pass -c "$target"
-    else
-        echo "No password selected."
-    fi
-}
-
-# show a password
-passs() {
-    local target
-    target=$(_fzf_pass_list)
-    
-    if [[ -n "$target" ]]; then
-        echo "Showing content of \"$target\""
-        command pass show "$target"
-    else
-        echo "No password selected."
-    fi
-}
-
-# edit a password
-passe() {
-    local target
-    target=$(_fzf_pass_list)
-    
-    if [[ -n "$target" ]]; then
-        echo "Editing content of \"$target\""
-        command pass edit "$target"
-    else
-        echo "No password selected."
-    fi
-}
-
-passb() {
-    local target
-    target=$(_fzf_pass_list)
-    
-    if [[ -n "$target" ]]; then
-        # Extract the username using the same logic as before
-        local username
-        username=$(command pass "$target" | grep "^user:" | sed 's/^user: //')
-
-        if [[ -n "$username" ]]; then
-            # Using wl-copy for Fedora/GNOME (Wayland)
-            echo -n "$username" | wl-copy
-            echo "Username for '$target' copied to clipboard."
-        else
-            echo "Error: No 'user:' line found in '$target'."
-            return 1
-        fi
-    else
-        echo "No entry selected."
-    fi
-}
 
 # Modern WSLg Wayland redirection (Bulletproof)
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
@@ -374,4 +293,8 @@ fi
 
 # Needs to be at end, after PATH is set
 eval "$(oh-my-posh init bash --config ~/.config/ohmyposh/zen.toml)"
+
+
+# opencode
+export PATH=/home/michael/.opencode/bin:$PATH
 

@@ -12,3 +12,11 @@ vim.opt.signcolumn = "yes"
 -- Highlight cursor line
 vim.opt.cursorline = true
 vim.cmd([[set mousescroll=ver:1,hor:6]])
+
+vim.filetype.add({
+  -- to match ANY .bashrc.* file automatically:
+  pattern = {
+    ['%.bashrc%..*'] = 'sh',
+  },
+})
+
