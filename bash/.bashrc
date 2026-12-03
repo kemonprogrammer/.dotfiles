@@ -298,3 +298,4 @@ eval "$(oh-my-posh init bash --config ~/.config/ohmyposh/zen.toml)"
 # opencode
 export PATH=/home/michael/.opencode/bin:$PATH
 
+export SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
