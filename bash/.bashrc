@@ -299,3 +299,11 @@ eval "$(oh-my-posh init bash --config ~/.config/ohmyposh/zen.toml)"
 export PATH=/home/michael/.opencode/bin:$PATH
 
 export SSH_AUTH_SOCK=/run/user/1000/gcr/ssh
+
+_expand_braces_in_line() {
+  local expanded
+  expanded=$(eval "printf '%s ' $READLINE_LINE" 2>/dev/null) || return
+  READLINE_LINE="${expanded% }"
+  READLINE_POINT=${#READLINE_LINE}
+}
+bind -x '"\C-xb": _expand_braces_in_line'
