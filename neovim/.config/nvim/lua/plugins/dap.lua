@@ -1,4 +1,3 @@
-
 -- # Debugger
 -- ==========================================
 -- 1. Initialize the UI Panels
@@ -45,6 +44,40 @@ vim.keymap.set('n', '<leader>du', function() require('dapui').toggle() end, { de
 vim.keymap.set('n', '<leader>os', function()
   require('osv').launch({ port = 8086 })
 end, { desc = "Server Launch & Attach (OSV)" })
+
+
+local function set_debug_arrow_maps(enable)
+  local modes = { "n", "v" }
+  local mappings = {
+    ["<Down>"] = { dap.step_over, "DAP: Step over" },
+    ["<Right>"] = { dap.step_into, "DAP: Step into" },
+    ["<Left>"] = { dap.step_out, "DAP: Step out" },
+    ["<Up>"] = { dap.restart_frame, "DAP: Restart frame" },
+  }
+
+  for lhs, spec in pairs(mappings) do
+    for _, mode in ipairs(modes) do
+      if enable then
+        vim.keymap.set(mode, lhs, spec[1], { desc = spec[2], silent = true })
+      else
+        pcall(vim.keymap.del, mode, lhs)
+      end
+    end
+  end
+end
+
+dap.listeners.after.event_initialized["dapui_arrow_maps"] = function()
+  set_debug_arrow_maps(true)
+end
+
+dap.listeners.after.event_terminated["dapui_arrow_maps"] = function()
+  set_debug_arrow_maps(false)
+end
+
+dap.listeners.after.event_exited["dapui_arrow_maps"] = function()
+  set_debug_arrow_maps(false)
+end
+
 
 
 local js_based_languages = {
@@ -98,6 +131,18 @@ for _, language in ipairs(js_based_languages) do
       program = "${file}",
       cwd = vim.fn.getcwd(),
       sourceMaps = true,
+    },
+    {
+      type = "pwa-node",
+      request = "attach",
+      name = "Attach to Node (--inspect-brk)",
+      address = "localhost",
+      port = 9229,
+      cwd = "${workspaceFolder}",
+      localRoot = "${workspaceFolder}",
+      remoteRoot = "${workspaceFolder}",
+      sourceMaps = true,
+      skipFiles = { "<node_internals>/**" },
     },
     -- Debug nodejs processes
     {

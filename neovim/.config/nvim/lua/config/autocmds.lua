@@ -106,3 +106,19 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 })
 
 
+-- Create missing dirs if needed
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = vim.api.nvim_create_augroup("auto_create_dir", { clear = true }),
+  callback = function(event)
+    if vim.bo[event.buf].buftype ~= "" then
+      return
+    end
+    if event.match:match("^%w+://") then
+      return
+    end
+    local dir = vim.fn.fnamemodify(event.match, ":p:h")
+    if dir ~= "" and vim.fn.isdirectory(dir) == 0 then
+      vim.fn.mkdir(dir, "p")
+    end
+  end,
+})

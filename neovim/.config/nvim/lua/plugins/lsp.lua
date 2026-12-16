@@ -44,6 +44,60 @@ vim.keymap.set('n', '<A-S-CR>', function()
 end, { desc = "LSP: Import all missing / Organize imports" })
 
 
+
+-- DelimitMate: Autocomplete brackets
+
+-- Skip auto-closing when the next character matches this Vim regex (any non-whitespace)
+vim.g.delimitMate_excluded_regions = ""
+vim.g.delimitMate_smart_matchpairs = [[\S]]
+local macro_group = vim.api.nvim_create_augroup("DelimitMateMacro", { clear = true })
+
+local function set_delimitmate(enabled)
+  vim.b.delimitMate_autoclose = enabled and 1 or 0
+  -- Expand {<CR> into a new indented line with } below
+  vim.b.delimitMate_expand_cr = enabled and 1 or 0
+  vim.b.delimitMate_expand_space = enabled and 1 or 0
+end
+
+-- 1. Disable during macro recording
+vim.api.nvim_create_autocmd("RecordingEnter", {
+  group = macro_group,
+  callback = function()
+    set_delimitmate(false)
+  end,
+})
+
+vim.api.nvim_create_autocmd("RecordingLeave", {
+  group = macro_group,
+  callback = function()
+    set_delimitmate(true)
+  end,
+})
+
+-- 2. Disable during macro playback (@ and @@)
+local function run_macro(keys)
+  set_delimitmate(false)
+
+  -- Re-enable on the next loop tick once playback finishes
+  vim.schedule(function()
+    if vim.fn.reg_recording() == "" and vim.fn.reg_executing() == "" then
+      set_delimitmate(true)
+    end
+  end)
+
+  return keys
+end
+
+vim.keymap.set("n", "@", function()
+  local reg = vim.fn.getcharstr()
+  return run_macro("@" .. reg)
+end, { expr = true, noremap = true })
+
+vim.keymap.set("n", "@@", function()
+  return run_macro("@@")
+end, { expr = true, noremap = true })
+
+
 --keymap inspiration
 
 -- from: https://alpha2phi.medium.com/neovim-for-beginners-lsp-part-1-b3a17ddbe611
@@ -114,11 +168,13 @@ require("mason-lspconfig").setup({
   ensure_installed = {
     "lua_ls",
     "vtsls",
+    "jsonls",
     "emmet_ls",
     "texlab",
     "ltex",
     "html",
     "gopls",
+    "pylsp",
   },
 })
 
@@ -204,12 +260,22 @@ vim.lsp.config['vtsls'] = {
       preferences = {
         importModuleSpecifier = "shortest",
       },
+      suggestionActions = {
+        enabled = false,
+      },
     },
     vtsls = {
       -- Automatically handle workspace actions
       enableMoveToFileCodeAction = true,
       autoUseWorkspaceTsdk = true,
     },
+    ["js/ts"] = {
+      implicitProjectConfig = {
+        target = "ESNext",
+        module = "ESNext",
+        checkJs = false,
+      }
+    }
   },
 }
 
@@ -383,3 +449,8 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     vim.lsp.buf.format({ async = false })
   end,
 })
+
+
+
+-- Python
+vim.lsp.enable('pylsp')
