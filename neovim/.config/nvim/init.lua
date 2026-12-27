@@ -27,7 +27,6 @@ Plug 'luukvbaal/statuscol.nvim'
 
 -- comments
 -- Plug 'tpope/vim-commentary'
-Plug 'numToStr/Comment.nvim'
 
 Plug 'rcarriga/nvim-notify'
 -- statusline
@@ -150,5 +149,6 @@ require("config.keymaps")
 require("config.options")
 require("config.autocmds")
 require("config.colors")
+require("config.comment")
 require("plugins")
 
