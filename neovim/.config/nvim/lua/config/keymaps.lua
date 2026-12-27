@@ -1,9 +1,9 @@
 -- --- Mappings ---
 
--- Copy to system clipboard using ALT+c
-vim.keymap.set('n', '<M-c>', '"+yy', { desc = 'Copy line to system clipboard' })
-vim.keymap.set('v', '<M-c>', '"+y', { desc = 'Copy selection to system clipboard' })
-vim.keymap.set('c', '<M-c>', function()
+-- Copy to system clipboard using ALT-W
+vim.keymap.set('n', '<M-w>', '"+yy', { desc = 'Copy line to system clipboard' })
+vim.keymap.set('v', '<M-w>', '"+y', { desc = 'Copy selection to system clipboard' })
+vim.keymap.set('c', '<M-w>', function()
   local cmd = vim.fn.getcmdline()
   vim.fn.setreg('+', cmd)
 end, { desc = 'Copy current command line to clipboard' })
@@ -39,10 +39,8 @@ end, { desc = 'Save' })
 vim.api.nvim_set_keymap('v', '<C-s>', '<cmd>update<CR>', { desc = 'Save' })
 vim.api.nvim_set_keymap('i', '<C-s>', '<C-o><cmd>update<CR>', { desc = 'Save and return to insert mode' })
 
----- Leader shortcuts
 
----- nmap <Leader>fzf :Files<CR>
---nmap <Leader>f :GFiles<CR>
+---- Leader shortcuts
 
 
 vim.keymap.set('n', '<leader>pc', '<cmd>PlugClean<CR>', { desc = 'Plug Clean' })

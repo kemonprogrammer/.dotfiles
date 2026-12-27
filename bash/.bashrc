@@ -255,15 +255,23 @@ export PATH="$PATH:$HOME/.istioctl/bin"
 alias open=xdg-open
 alias hist='history | head -n -1 && history -d $(history 1 | awk "{print \$1}")'
 
-# Binds Alt-C to pipe the current line to xclip
+clip() {
+  local data
+  data=$(base64 | tr -d '\n')
+  if [ -n "$TMUX" ]; then
+    printf "\033Ptmux;\033\033]52;c;%s\a\033\\" "$data"
+  else
+    printf "\033]52;c;%s\a" "$data"
+  fi
+}
+
+# Binds ALT-W to copy the current line to system clipboard
 copy_buffer_to_clipboard() {
-    # For X11
-    echo -n "$READLINE_LINE" | command xclip -selection clipboard
-    # For Wayland, use: echo -n "$READLINE_LINE" | wl-copy
+    echo -n "$READLINE_LINE" | clip
 }
 
 # Create a Readline bind
-bind -x '"\ec": copy_buffer_to_clipboard'
+bind -x '"\ew": copy_buffer_to_clipboard'
 
 alias gs=""
 
