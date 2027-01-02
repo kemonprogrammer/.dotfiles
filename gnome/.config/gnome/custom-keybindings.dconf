@@ -17,3 +17,8 @@ name='Color Picker'
 binding='<Shift><Alt>s'
 command='flameshot gui'
 name='Screenshot'
+
+[custom4]
+binding='<Control><Alt>t'
+command='ghostty --window-decoration=none --window-width=110 --window-height=28 --gtk-single-instance=false\n'
+name='Ghostty Pane'

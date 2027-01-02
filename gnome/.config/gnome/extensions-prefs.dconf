@@ -85,19 +85,27 @@ window-demands-attention-focus=true
 available-indicators=['clipboardIndicator']
 
 [multi-monitors-bar]
-available-indicators=['system-monitor', 'SyncthingIndicatorPanel', 'clipboardIndicator']
-monitor-indicator-catalog='{"monitors":[{"key":"main","primary":true,"width":2560,"height":1440},{"key":"connector:eDP-1","primary":false,"width":1644,"height":1096}],"roles":[{"role":"activities","label":"Activities"},{"role":"clipboardIndicator","label":"ClipboardIndicator (clipboardIndicator)"},{"role":"dateMenu","label":"Date and time"},{"role":"quickSettings","label":"Quick Settings"},{"role":"SyncthingIndicatorPanel","label":"SyncthingIndicatorPanel (SyncthingIndicatorPanel)"},{"role":"system-monitor","label":"system-monitor"}]}'
+available-indicators=['system-monitor', 'clipboardIndicator', 'SyncthingIndicatorPanel']
+monitor-indicator-catalog='{"monitors":[{"key":"main","primary":true,"width":2560,"height":1440},{"key":"connector:eDP-1","primary":false,"width":2160,"height":1440}],"roles":[{"role":"activities","label":"Activities"},{"role":"clipboardIndicator","label":"ClipboardIndicator (clipboardIndicator)"},{"role":"dateMenu","label":"Date and time"},{"role":"quickSettings","label":"Quick Settings"},{"role":"SyncthingIndicatorPanel","label":"SyncthingIndicatorPanel (SyncthingIndicatorPanel)"},{"role":"system-monitor","label":"system-monitor"}]}'
 screenshot-on-all-monitors=true
+
+[nightthemeswitcher/accent-color]
+day='blue'
+night='blue'
 
 [nightthemeswitcher/commands]
 enabled=false
 
+[nightthemeswitcher/location]
+latitude=53.330118996390567
+longitude=10.144594
+
 [nightthemeswitcher/time]
-location=(53.297352880213374, 10.144594)
+location=(91.0, 181.0)
 manual-schedule=false
 nightthemeswitcher-ondemand-keybinding=['']
-sunrise=8.12687475833836
-sunset=16.123783485473211
+sunrise=8.5747791389987356
+sunset=16.195753577117671
 
 [repeat-to-cycle]
 current-workspace-only=true
